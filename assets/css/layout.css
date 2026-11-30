@@ -1,0 +1,84 @@
+/* Шапка, поиск, меню, подвал */
+.hdr{position:sticky;top:0;z-index:80;color:#e9eff7;background:linear-gradient(180deg,rgba(11,16,23,.97),rgba(15,23,32,.94));backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hdr a{color:#d7e2ee}.hdr a:hover{color:#fff}
+.topbar{height:36px;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.06);transition:height .3s var(--ease),opacity .25s}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:36px;font-size:12.5px;color:#9fb3c7;white-space:nowrap;overflow-x:auto}
+.topbar .sp{margin-left:auto;display:flex;gap:18px}
+.hdr.is-small .topbar{height:0;opacity:0;border-color:transparent}
+.hdr-main{display:flex;align-items:center;gap:20px;padding:14px 0;transition:padding .3s var(--ease)}
+.hdr.is-small .hdr-main{padding:9px 0}
+.logo{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.logo-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,var(--amber),#ff5f2e 70%);color:#160c02;font:900 17px/1 var(--font);box-shadow:0 8px 22px rgba(255,138,31,.34)}
+.logo-txt{display:flex;flex-direction:column;line-height:1.05}
+.logo-txt b{font-size:19px;letter-spacing:.02em;color:#fff}
+.logo-txt b i{color:var(--amber);font-style:normal}
+.logo-txt span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#8ea4ba}
+.hdr-actions{display:flex;gap:6px;margin-left:auto}
+.iconbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;padding:7px 8px;border:0;border-radius:12px;background:transparent;color:#cfdae7;font-size:11px;cursor:pointer;transition:.18s}
+.iconbtn:hover{background:rgba(255,255,255,.09);color:#fff}
+.iconbtn .ic{width:21px;height:21px}
+.badge{position:absolute;top:2px;right:8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--amber);color:#160c02;font:800 11px/18px var(--font);text-align:center}
+.hdr-nav{border-top:1px solid rgba(255,255,255,.07)}
+.hdr-nav .wrap{display:flex;align-items:center;gap:4px;height:50px;overflow-x:auto}
+.navlink{padding:8px 12px;border-radius:10px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.navlink:hover,.navlink.is-active{background:rgba(255,255,255,.1);color:#fff}
+.navlink.is-active{box-shadow:inset 0 -2px 0 var(--amber)}
+.catwrap{position:relative}
+.catbtn{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 15px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--amber),#ff6a2c);color:#180d02;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.catbtn:hover{filter:brightness(1.07)}
+.catmenu{position:absolute;left:0;top:calc(100% + 12px);width:min(620px,88vw);padding:12px;border-radius:18px;background:var(--surface);color:var(--text);box-shadow:var(--sh3);border:1px solid var(--line);display:none;grid-template-columns:1fr 1fr;gap:4px;z-index:90}
+.catmenu.is-open{display:grid;animation:slidein .18s var(--ease)}
+.catmenu a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:11px;color:var(--text);font-weight:600;font-size:13.5px}
+.catmenu a:hover{background:var(--surface-2);color:var(--coolant-d)}
+.catmenu .ic{width:19px;height:19px;color:var(--amber-d)}
+.catmenu .cnt{margin-left:auto;font:600 11px/1 var(--mono);color:var(--faint)}
+.burger{display:none;width:42px;height:42px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:transparent;color:#fff;cursor:pointer;place-items:center}
+.hdr-phone{margin-left:auto;color:var(--amber)!important;font-weight:800;white-space:nowrap}
+/* Мобильное меню */
+.mnav{position:fixed;inset:0;z-index:120;display:none}
+.mnav.is-open{display:block}
+.mnav-back{position:absolute;inset:0;background:rgba(8,12,18,.6);backdrop-filter:blur(3px)}
+.mnav-panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,90vw);padding:18px;overflow-y:auto;background:linear-gradient(180deg,var(--steel-900),var(--ink));color:#e6edf5;box-shadow:var(--sh3);animation:slidein .22s var(--ease)}
+.mnav-panel a{display:block;padding:12px 12px;border-radius:11px;color:#dbe5f0;font-weight:600}
+.mnav-panel a:hover{background:rgba(255,255,255,.08)}
+.mnav-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mnav-title{font:800 12px/1 var(--font);letter-spacing:.16em;text-transform:uppercase;color:#8ea4ba;margin:16px 0 6px}
+/* Подвал */
+.footer{margin-top:44px;padding:40px 0 22px;background:linear-gradient(180deg,var(--steel-900),var(--ink));color:#9db1c6}
+.footer h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.footer a{color:#c3d3e3;display:block;padding:4px 0;font-size:14px}
+.footer a:hover{color:var(--amber)}
+.f-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:26px}
+.f-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:#7f95ab}
+.f-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.f-badges span{padding:5px 10px;border:1px solid rgba(255,255,255,.14);border-radius:99px;font-size:11.5px}
+@media (max-width:1080px){
+  .hdr-main{flex-wrap:wrap;gap:12px}
+  .hdr-actions{order:2}
+  .burger{display:grid;order:3}
+  .hdr-main .search{order:4;flex:1 1 100%;min-width:0}
+  .hdr-nav{display:none}
+  .f-cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .hdr-main{gap:8px;padding:10px 0}
+  .logo-mark{width:38px;height:38px;border-radius:11px;font-size:15px}
+  .logo-txt b{font-size:17px}
+  .logo-txt span{display:none}
+  .hdr-actions{gap:2px}
+  .hdr-actions .iconbtn:first-child{display:none}
+  .iconbtn{min-width:46px;padding:6px 4px;font-size:10px;gap:2px}
+  .iconbtn .ic{width:19px;height:19px}
+  .badge{right:1px;top:0}
+  .burger{width:40px;height:40px}
+  .topbar .wrap{gap:12px;font-size:12px;overflow:hidden}
+  .topbar .wrap > span:nth-child(3){display:none}
+  .topbar .sp a:not(:last-child){display:none}
+  .topbar .sp{gap:0}
+  .f-cols{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .logo-txt b{font-size:15px}
+  .hdr-actions .iconbtn:nth-child(2){display:none}
+  .burger{width:36px;height:36px}
+}
