@@ -68,6 +68,7 @@
 .product > *{min-width:0}
 .gmain{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:var(--sh1)}
 .gmain .art{height:330px;border:0;border-radius:0}
+.gmain .art--photo{height:auto;aspect-ratio:1/1;max-height:460px}
 .gmain .art-brand{font-size:16px;left:16px;bottom:14px}
 .gmain .art-num{font-size:12px;right:16px;top:14px}
 .thumbs{display:flex;gap:8px;margin-top:10px}

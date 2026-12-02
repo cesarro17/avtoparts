@@ -28,8 +28,8 @@ AP.pages.product = {
       U.crumbs([['Каталог', U.link('catalog')], [c.name, U.link('catalog', { cat: p.cat })], [p.name, '']]) +
       '<div class="product">' +
       '<div><div class="gmain" id="gmain">' + U.art(p) + '</div>' +
-      '<div class="thumbs" id="thumbs">' + [0, 1, 2].map(i => '<button type="button" data-thumb="' + i + '" class="' + (i === 0 ? 'is-on' : '') + '" aria-label="Вид ' + (i + 1) + '">' + U.art(p) + '</button>').join('') + '</div>' +
-      '<div class="note" style="margin-top:12px">' + U.icon('info') + '<div>Изображение — техническая схема категории. Фото конкретной детали пришлём по запросу.</div></div></div>' +
+      (p.img ? '' : '<div class="thumbs" id="thumbs">' + [0, 1, 2].map(i => '<button type="button" data-thumb="' + i + '" class="' + (i === 0 ? 'is-on' : '') + '" aria-label="Вид ' + (i + 1) + '">' + U.art(p) + '</button>').join('') + '</div>') +
+      '<div class="note" style="margin-top:12px">' + U.icon('info') + '<div>' + (p.img ? 'Фото товара. Нужен другой ракурс — пришлём по запросу.' : 'Иллюстрация товара. Реальные фото и снимок снятой детали пришлём по запросу.') + '</div></div></div>' +
 
       '<div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' +
       (p.tag === 'hit' ? '<i class="pill pill--hit">Хит продаж</i>' : '') + (p.tag === 'new' ? '<i class="pill pill--new">Новинка</i>' : '') +
@@ -93,8 +93,11 @@ AP.pages.product = {
       const th = e.target.closest('[data-thumb]');
       if (th) {
         root.querySelectorAll('[data-thumb]').forEach(t => t.classList.toggle('is-on', t === th));
-        const g = root.querySelector('#gmain .art');
-        g.style.filter = ['none', 'saturate(1.35) contrast(1.05)', 'grayscale(.75) contrast(1.1)'][Number(th.dataset.thumb)];
+        const el = root.querySelector('#gmain .art-svg, #gmain .art-photo');
+        if (!el) return;
+        const i = Number(th.dataset.thumb);
+        el.classList.toggle('is-zoom', i === 1);
+        el.classList.toggle('is-mono', i === 2);
         return;
       }
       const buy = e.target.closest('[data-buy]');
